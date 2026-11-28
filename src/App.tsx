@@ -11,6 +11,13 @@ import { PlumbingDrainagePage } from './pages/PlumbingDrainagePage';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const PAGE_TITLES: Record<string, string> = {
+  '/': 'Obliterate Plumbing & Drainage — Chandler, QLD',
+  '/plumbing-drainage': 'Domestic Plumbing & Drainage — Obliterate Plumbing & Drainage',
+  '/excavation-projects': '5.5t Yanmar Excavator & Builds — Obliterate Plumbing & Drainage',
+  '/contact': 'Contact & Project Quote — Obliterate Plumbing & Drainage',
+};
+
 function forceScrollTop() {
   window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   document.documentElement.scrollTop = 0;
@@ -22,6 +29,13 @@ function ScrollManager() {
   const prevPathnameRef = useRef<string>(pathname);
 
   useLayoutEffect(() => {
+    const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+    document.title = PAGE_TITLES[cleanPath] || PAGE_TITLES['/'];
+    const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalLink) {
+      canonicalLink.href = `${window.location.origin}${cleanPath === '/' ? '' : cleanPath}`;
+    }
+
     const pathnameChanged = prevPathnameRef.current !== pathname;
     prevPathnameRef.current = pathname;
 
