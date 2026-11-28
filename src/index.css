@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primer: #D94735;
+  --color-primer-dark: #B63323;
+  --color-pvc: #2867B2;
+  --color-pvc-dark: #1E4F8A;
+  --color-navy: #20354A;
+  --color-navy-deep: #172736;
+  --color-construction: #E98A3A;
+  --color-steel: #AEB8C1;
+
+  --color-warm: #FAF9F5;
+  --color-concrete: #EBECEA;
+  --color-stone: #F0EFEB;
+  --color-pale-blue: #E7EEF4;
+
+  --color-charcoal: #29323A;
+  --color-graphite: #424950;
+}
+
+@layer base {
+  html {
+    background-color: #FAF9F5;
+    color: #29323A;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #FAF9F5;
+    color: #29323A;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  *, *::before, *::after {
+    border-radius: 0;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Borderless architectural CTA — zero background box, zero border, pure animated underline */
+.ob-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.6rem 0.15rem;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.ob-cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.35rem;
+  height: 2px;
+  background-color: currentColor;
+  transform: scaleX(0.32);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.ob-cta .ob-cta-arrow {
+  display: inline-flex;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ob-cta:hover::after,
+.ob-cta:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.ob-cta:hover .ob-cta-arrow,
+.ob-cta:focus-visible .ob-cta-arrow {
+  transform: translateX(6px);
+}
+
+.ob-cta:focus-visible {
+  outline: 2px solid #2867B2;
+  outline-offset: 4px;
+}
+
+.ob-cta--primer {
+  color: #D94735;
+}
+.ob-cta--primer:hover {
+  color: #B63323;
+}
+
+.ob-cta--pvc {
+  color: #2867B2;
+}
+.ob-cta--pvc:hover {
+  color: #1E4F8A;
+}
+
+.ob-cta--light {
+  color: #FFFFFF;
+}
+.ob-cta--light::after {
+  background-color: #E98A3A;
+}
+.ob-cta--light:hover {
+  color: #FAF9F5;
+}
+
+.ob-cta--charcoal {
+  color: #29323A;
+}
+.ob-cta--charcoal:hover {
+  color: #D94735;
+}
+
+/* Architectural hairline-bottom inputs (zero rounded cards, zero boxed borders) */
+.ob-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid #AEB8C1;
+  padding: 0.75rem 0;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  color: #29323A;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.ob-input::placeholder {
+  color: #6B757E;
+}
+
+.ob-input:focus {
+  border-bottom-color: #2867B2;
+}
+
+.ob-input--error {
+  border-bottom-color: #D94735;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ob-cta::after,
+  .ob-cta .ob-cta-arrow,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
